@@ -1,0 +1,55 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | SpendWise{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p class="eyebrow">ACCOUNT SETTINGS</p>
+    <h1>My Profile</h1>
+    <p>Manage your personal information and account details.</p>
+</section>
+
+<div class="form-card profile-form-card">
+
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <div>
+            <h2>{{ request.user.username }}</h2>
+            <p>SpendWise Member</p>
+        </div>
+    </div>
+
+    <div class="profile-divider"></div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="success-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <h3 class="profile-section-title">Personal Information</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="add-btn">
+                Save Changes
+            </button>
+
+            <a href="{% url 'home' %}" class="cancel-btn">
+                Back to Dashboard
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

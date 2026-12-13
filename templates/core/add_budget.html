@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Budget | SpendWise{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p class="eyebrow">FINANCIAL PLANNING</p>
+    <h1>Create Monthly Budget</h1>
+    <p>Set your spending limits and stay in control of your money.</p>
+</section>
+
+<div class="form-card budget-form-card">
+
+    <div class="form-card-heading">
+        <div class="form-card-icon">₹</div>
+        <div>
+            <h2>Budget Details</h2>
+            <p>Choose a category and define your monthly limit.</p>
+        </div>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="add-btn">
+                Save Budget
+            </button>
+
+            <a href="{% url 'home' %}" class="cancel-btn">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

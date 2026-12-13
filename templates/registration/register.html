@@ -1,0 +1,65 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | SpendWise</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <div class="auth-brand">
+            <div class="auth-brand-icon">S</div>
+            <span>SpendWise</span>
+        </div>
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+                <h1>Create Your Account</h1>
+                <p>Start managing your money smarter.</p>
+            </div>
+
+            {% if form.errors %}
+                <div class="auth-error">
+                    Please check the details below and correct any errors.
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="auth-form-fields">
+                    {{ form.as_p }}
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login here</a>
+                </p>
+            </div>
+
+        </div>
+
+        <p class="auth-bottom-text">
+            Your journey towards smarter financial management starts here.
+        </p>
+
+    </div>
+
+</body>
+</html>

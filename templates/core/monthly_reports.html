@@ -1,0 +1,230 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Monthly Reports | SpendWise{% endblock %}
+
+{% block content %}
+
+<!-- Page heading -->
+<section class="page-heading">
+    <p class="eyebrow">FINANCIAL INSIGHTS</p>
+    <h1>Monthly Reports</h1>
+    <p>Track your monthly financial performance and spending habits.</p>
+</section>
+
+<!-- Report actions -->
+<div class="report-actions">
+    <a href="{% url 'export_transactions' %}?month={{ month }}&year={{ year }}"
+       class="add-btn">
+        ↓ Download CSV
+    </a>
+</div>
+
+<!-- Month and year filter -->
+<section class="report-filter">
+    <div class="section-heading">
+        <div>
+            <h2>Generate Report</h2>
+            <p>Select a month and year to view your financial summary.</p>
+        </div>
+    </div>
+
+    <form method="GET" class="report-filter-form">
+
+        <div class="filter-group">
+            <label for="month">Month</label>
+            <select name="month" id="month">
+                {% for number, name in months %}
+                    <option value="{{ number }}"
+                        {% if month == number %}selected{% endif %}>
+                        {{ name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="year">Year</label>
+            <input
+                type="number"
+                name="year"
+                id="year"
+                value="{{ year }}"
+                min="2000"
+                max="2100"
+                required
+            >
+        </div>
+
+        <button type="submit" class="add-btn">
+            Generate Report
+        </button>
+
+    </form>
+</section>
+
+<!-- Financial summary -->
+<section class="report-summary">
+
+    <div class="report-card report-income">
+        <div class="report-card-top">
+            <span>Monthly Income</span>
+            <span class="report-icon">↗</span>
+        </div>
+        <h2>₹{{ income|floatformat:2 }}</h2>
+        <p>Total money received</p>
+    </div>
+
+    <div class="report-card report-expense">
+        <div class="report-card-top">
+            <span>Monthly Expenses</span>
+            <span class="report-icon">↘</span>
+        </div>
+        <h2>₹{{ expenses|floatformat:2 }}</h2>
+        <p>Total money spent</p>
+    </div>
+
+    <div class="report-card report-savings">
+        <div class="report-card-top">
+            <span>Monthly Savings</span>
+            <span class="report-icon">₹</span>
+        </div>
+        <h2>₹{{ savings|floatformat:2 }}</h2>
+        <p>Income minus expenses</p>
+    </div>
+
+</section>
+
+<!-- Category-wise expenses -->
+<section class="content-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Category-wise Expenses</h2>
+            <p>See how your spending is distributed across categories.</p>
+        </div>
+    </div>
+
+    {% if expense_by_category %}
+
+        <div class="report-analytics-card">
+
+            <div class="report-chart-container">
+                <canvas id="monthlyExpenseChart"></canvas>
+            </div>
+
+            <div class="report-table-container">
+                <h3>Expense Breakdown</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in expense_by_category %}
+                        <tr>
+                            <td class="transaction-title">
+                                {{ item.category }}
+                            </td>
+                            <td class="amount-cell">
+                                ₹{{ item.total|floatformat:2 }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">▤</div>
+            <h3>No expense data available</h3>
+            <p>No expenses were recorded for the selected month.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+{{ expense_by_category|json_script:"monthly-expense-data" }}
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const expenseData = JSON.parse(
+        document.getElementById('monthly-expense-data').textContent
+    );
+
+    const canvas = document.getElementById('monthlyExpenseChart');
+
+    if (canvas && expenseData.length > 0) {
+
+        new Chart(canvas, {
+            type: 'doughnut',
+
+            data: {
+                labels: expenseData.map(item => item.category),
+
+                datasets: [{
+                    data: expenseData.map(item => Number(item.total)),
+
+                    backgroundColor: [
+                        '#6366F1',
+                        '#14B8A6',
+                        '#F59E0B',
+                        '#EF6475',
+                        '#45A6C8',
+                        '#9B72CF'
+                    ],
+
+                    borderWidth: 3,
+                    borderColor: '#FFFFFF',
+                    hoverOffset: 8
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '62%',
+
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true
+                        }
+                    },
+
+                    title: {
+                        display: true,
+                        text: 'Monthly Expense Breakdown'
+                    }
+                }
+            }
+        });
+
+    }
+
+</script>
+
+{% endblock %}
+
+
+{% block extra_css %}
+{{ block.super }}
+{% endblock %}

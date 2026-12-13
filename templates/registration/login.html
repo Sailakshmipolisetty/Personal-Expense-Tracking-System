@@ -1,0 +1,63 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SpendWise</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <div class="auth-brand">
+            <div class="auth-brand-icon">S</div>
+            <span>SpendWise</span>
+        </div>
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+                <h1>Welcome Back!</h1>
+                <p>Login to manage your finances with confidence.</p>
+            </div>
+
+            {% if form.errors %}
+                <p class="auth-error">
+                    Your username or password is incorrect. Please try again.
+                </p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="auth-form-fields">
+                    {{ form.as_p }}
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Login to SpendWise
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account?
+                    <a href="{% url 'register' %}">Create Account</a>
+                </p>
+            </div>
+
+        </div>
+
+        <p class="auth-bottom-text">
+            Take control of your money. Build a better financial future.
+        </p>
+
+    </div>
+
+</body>
+</html>

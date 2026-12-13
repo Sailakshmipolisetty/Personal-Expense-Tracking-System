@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Transaction | SpendWise{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <p class="eyebrow">TRANSACTION MANAGEMENT</p>
+    <h1>Edit Transaction</h1>
+    <p>Update your transaction details and keep your records accurate.</p>
+</section>
+
+<div class="form-card budget-form-card">
+
+    <div class="form-card-heading">
+        <div class="form-card-icon">✎</div>
+        <div>
+            <h2>Transaction Details</h2>
+            <p>Make changes to your existing transaction.</p>
+        </div>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="add-btn">
+                Update Transaction
+            </button>
+
+            <a href="{% url 'home' %}" class="cancel-btn">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
