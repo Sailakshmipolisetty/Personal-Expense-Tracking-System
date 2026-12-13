@@ -82,4 +82,4 @@ A web-based Personal Expense Tracking System developed using Python and Django. 
 
 **Sailakshmi Polisetty**
 
-GitHub: https://github.com/Sailakshmipolisetty
+GitHub: https://github.com/Sailakshmipolisetty/SpendWise
