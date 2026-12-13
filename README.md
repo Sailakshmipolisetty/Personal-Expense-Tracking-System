@@ -1,16 +1,16 @@
 # Personal Expense Tracking System
 
-A web-based Personal Expense Tracking System developed using Python and Django. It helps users manage their income, track daily expenses, set monthly budgets, and monitor their financial activities through an interactive dashboard.
+A web-based application developed using Python and Django to help users manage their personal finances. Users can track income and expenses, create monthly budgets, monitor spending patterns, and view financial summaries through an interactive dashboard.
 
 ## Features
 
 - **User Authentication:** User registration, login, and logout.
-- **Dashboard:** Overview of total income, expenses, and available balance.
-- **Transaction Management:** Add, edit, and delete income and expense records.
-- **Budget Management:** Create monthly budgets and monitor spending progress.
+- **Interactive Dashboard:** View total income, expenses, and available balance.
+- **Transaction Management:** Add, edit, and delete income and expense transactions.
+- **Budget Management:** Set monthly budgets and monitor spending progress.
 - **Monthly Reports:** View monthly financial summaries and category-wise expenses.
-- **Expense Analytics:** Visualize spending patterns using interactive charts.
-- **CSV Export:** Download transaction records.
+- **Expense Analytics:** Visualize spending patterns through interactive charts.
+- **CSV Export:** Export transaction records for further analysis.
 - **Profile Management:** Update username and email address.
 
 ## Technologies Used
@@ -24,7 +24,7 @@ A web-based Personal Expense Tracking System developed using Python and Django. 
 - Bootstrap
 - Chart.js
 
-## Application Screenshot
+## Application Screenshots
 
 ### Dashboard
 
@@ -32,47 +32,57 @@ A web-based Personal Expense Tracking System developed using Python and Django. 
 
 ## Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the Repository
 
-   ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
-   ```
+```bash
+git clone https://github.com/Sailakshmipolisetty/Personal-Expense-Tracking-System.git
+```
 
-2. Navigate to the project directory:
+### 2. Navigate to the Project Directory
 
-   ```bash
-   cd Personal-Expense-Tracking-System
-   ```
+```bash
+cd Personal-Expense-Tracking-System
+```
 
-3. Create and activate a virtual environment:
+### 3. Create a Virtual Environment
 
-   ```bash
-   python -m venv venv
-   ```
+```bash
+python -m venv venv
+```
 
-4. Install dependencies:
+Activate it on Windows:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+venv\Scripts\activate
+```
 
-5. Apply database migrations:
+### 4. Install Dependencies
 
-   ```bash
-   python manage.py migrate
-   ```
+```bash
+pip install -r requirements.txt
+```
 
-6. Start the development server:
+### 5. Configure Environment Variables
 
-   ```bash
-   python manage.py runserver
-   ```
+Create a `.env` file in the project root and configure your Django `SECRET_KEY` as described in the project settings.
 
-7. Open your browser and visit:
+### 6. Apply Database Migrations
 
-   `http://127.0.0.1:8000/`
+```bash
+python manage.py migrate
+```
 
-## Future Improvements
+### 7. Start the Development Server
+
+```bash
+python manage.py runserver
+```
+
+Open your browser and visit:
+
+`http://127.0.0.1:8000/`
+
+## Future Enhancements
 
 - Advanced financial analytics.
 - Additional report formats.
@@ -82,4 +92,6 @@ A web-based Personal Expense Tracking System developed using Python and Django. 
 
 **Sailakshmi Polisetty**
 
-GitHub: https://github.com/Sailakshmipolisetty/SpendWise
+GitHub: [Sailakshmipolisetty](https://github.com/Sailakshmipolisetty)
+
+Project Repository: [Personal Expense Tracking System](https://github.com/Sailakshmipolisetty/Personal-Expense-Tracking-System)
