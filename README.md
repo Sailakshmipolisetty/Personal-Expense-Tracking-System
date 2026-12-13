@@ -1,111 +1,85 @@
-# SpendWise – Smart Personal Finance & Budget Management System
+# Personal Expense Tracking System
 
-SpendWise is a web-based personal finance management application developed using Python and Django. It helps users manage their income, expenses, monthly budgets and financial activities through a simple and user-friendly dashboard.
+A web-based Personal Expense Tracking System developed using Python and Django. It helps users manage their income, track daily expenses, set monthly budgets, and monitor their financial activities through an interactive dashboard.
 
 ## Features
 
-- **User Authentication:** Register, log in and log out securely.
-- **Dashboard:** View total income, expenses and available balance.
-- **Transaction Management:** Add, edit and delete income and expense records.
-- **Budget Management:** Create monthly budgets and track spending progress.
-- **Monthly Reports:** Filter financial reports by month and year.
-- **Expense Analytics:** Visualize category-wise expenses using charts.
-- **CSV Export:** Download transaction records as CSV files.
-- **User Profile:** Update username and email.
-- **Data Privacy:** Users can access their own financial records.
+- **User Authentication:** User registration, login, and logout.
+- **Dashboard:** Overview of total income, expenses, and available balance.
+- **Transaction Management:** Add, edit, and delete income and expense records.
+- **Budget Management:** Create monthly budgets and monitor spending progress.
+- **Monthly Reports:** View monthly financial summaries and category-wise expenses.
+- **Expense Analytics:** Visualize spending patterns using interactive charts.
+- **CSV Export:** Download transaction records.
+- **Profile Management:** Update username and email address.
 
-## Technology Stack
+## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| Django | Web framework |
-| SQLite | Database |
-| HTML5 | Page structure |
-| CSS3 | Styling and responsive design |
-| JavaScript | Interactive functionality |
-| Chart.js | Financial charts |
-| Git & GitHub | Version control |
+- Python
+- Django
+- SQLite
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap
+- Chart.js
 
-## Project Structure
+## Application Screenshot
 
-```text
-SpendWise/
-├── config/
-├── core/
-├── templates/
-├── static/
-├── .gitignore
-├── requirements.txt
-├── manage.py
-└── README.md
-```
+### Dashboard
+
+![Personal Expense Tracking System Dashboard](screenshots/dashboard.png)
 
 ## Installation and Setup
 
-### 1. Clone the repository
+1. Clone the repository:
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd SpendWise
-```
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
 
-### 2. Create a virtual environment
+2. Navigate to the project directory:
 
-```bash
-python -m venv venv
-```
+   ```bash
+   cd Personal-Expense-Tracking-System
+   ```
 
-### 3. Activate the virtual environment
+3. Create and activate a virtual environment:
 
-Windows:
+   ```bash
+   python -m venv venv
+   ```
 
-```bash
-venv\Scripts\activate
-```
+4. Install dependencies:
 
-### 4. Install dependencies
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```bash
-pip install -r requirements.txt
-```
+5. Apply database migrations:
 
-### 5. Apply database migrations
+   ```bash
+   python manage.py migrate
+   ```
 
-```bash
-python manage.py migrate
-```
+6. Start the development server:
 
-### 6. Start the development server
+   ```bash
+   python manage.py runserver
+   ```
 
-```bash
-python manage.py runserver
-```
+7. Open your browser and visit:
 
-Open this address in your browser:
-
-`http://127.0.0.1:8000/`
+   `http://127.0.0.1:8000/`
 
 ## Future Improvements
 
-- Deploy the application online.
-- Add advanced financial analytics.
-- Improve reporting and visualization.
-- Add additional account and security features.
+- Advanced financial analytics.
+- Additional report formats.
+- Improved dashboard customization.
 
 ## Author
 
 **Sailakshmi Polisetty**
 
-B.Tech – Computer Science and Engineering
-
 GitHub: https://github.com/Sailakshmipolisetty
-
----
-
-*SpendWise – Manage your money smarter. Build better financial habits.*
-
-## 📸 Application Screenshots
-
-### Dashboard
-![SpendWise Dashboard](screenshots/dashboard.png)
