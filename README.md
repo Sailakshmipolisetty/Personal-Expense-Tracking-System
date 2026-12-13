@@ -104,3 +104,8 @@ GitHub: https://github.com/Sailakshmipolisetty
 ---
 
 *SpendWise – Manage your money smarter. Build better financial habits.*
+
+## 📸 Application Screenshots
+
+### Dashboard
+![SpendWise Dashboard](screenshots/dashboard.png)
