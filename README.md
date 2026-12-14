@@ -1,6 +1,6 @@
 # Personal Expense Tracking System
 
-A web-based application developed using Python and Django to help users manage their personal finances. Users can track income and expenses, create monthly budgets, monitor spending patterns, and view financial summaries through an interactive dashboard.
+A web-based personal finance management application developed using Python and Django. It helps users track income and expenses, manage monthly budgets, monitor spending patterns, and view financial summaries through an interactive dashboard.
 
 ## Features
 
@@ -28,9 +28,15 @@ A web-based application developed using Python and Django to help users manage t
 
 ### Dashboard
 
-![Personal Expense Tracking System Dashboard](screenshots/dashboard.png)
+![Expense Tracker Dashboard](screenshots/dashboard.png)
 
 ## Installation and Setup
+
+### Prerequisites
+
+- Python installed on your system
+- Git
+- pip
 
 ### 1. Clone the Repository
 
@@ -64,7 +70,9 @@ pip install -r requirements.txt
 
 ### 5. Configure Environment Variables
 
-Create a `.env` file in the project root and configure your Django `SECRET_KEY` as described in the project settings.
+Create a `.env` file in the project root and configure the Django `SECRET_KEY` according to your project settings.
+
+Do not upload your `.env` file or secret key to GitHub.
 
 ### 6. Apply Database Migrations
 
