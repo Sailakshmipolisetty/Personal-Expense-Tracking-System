@@ -18,7 +18,7 @@ from django.contrib import messages
 @login_required
 def home(request):
 
-    print("SPENDWISE HOME VIEW IS RUNNING")
+    print("EXPENSE TRACKER HOME VIEW IS RUNNING")
 
     transactions = Transaction.objects.filter(user=request.user)
     budgets = Budget.objects.filter(user=request.user)
@@ -296,7 +296,7 @@ def export_transactions(request):
     )
 
     response['Content-Disposition'] = (
-        'attachment; filename="spendwise_transactions.csv"'
+        'attachment; filename="expense_tracker_transactions.csv"'
     )
 
     writer = csv.writer(response)

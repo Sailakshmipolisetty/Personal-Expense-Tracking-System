@@ -1,6 +1,6 @@
 
 /* =================================
-   SPENDWISE - PROFESSIONAL DESIGN
+  /* EXPENSE TRACKER - PROFESSIONAL DESIGN 
 ================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -879,7 +879,7 @@ tbody tr:hover {
 
 
 
-/* ===== SPENDWISE DASHBOARD ===== */
+/* ===== EXPENSE TRACKER DASHBOARD ===== */
 
 .welcome {
     display: flex;

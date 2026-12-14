@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}SpendWise{% endblock %}</title>
+    <title>{% block title %}Personal Expense Tracking System{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
     {% block extra_css %}{% endblock %}
@@ -17,42 +17,40 @@
 
         <aside class="sidebar">
             <div class="brand">
-                <span class="brand-icon">S</span>
-                <span>SpendWise</span>
+                <span class="brand-icon">E</span>
+                <span>Expense Tracker</span>
             </div>
 
             <p class="sidebar-label">MAIN MENU</p>
 
-           
-<nav class="sidebar-nav">
+            <nav class="sidebar-nav">
 
-    <a href="{% url 'home' %}"
-       class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
-        Dashboard
-    </a>
+                <a href="{% url 'home' %}"
+                   class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                    Dashboard
+                </a>
 
-    <a href="{% url 'add_transaction' %}"
-       class="{% if request.resolver_match.url_name == 'add_transaction' or request.resolver_match.url_name == 'edit_transaction' %}active{% endif %}">
-        Add Transaction
-    </a>
+                <a href="{% url 'add_transaction' %}"
+                   class="{% if request.resolver_match.url_name == 'add_transaction' or request.resolver_match.url_name == 'edit_transaction' %}active{% endif %}">
+                    Add Transaction
+                </a>
 
-    <a href="{% url 'add_budget' %}"
-       class="{% if request.resolver_match.url_name == 'add_budget' %}active{% endif %}">
-        Budgets
-    </a>
+                <a href="{% url 'add_budget' %}"
+                   class="{% if request.resolver_match.url_name == 'add_budget' %}active{% endif %}">
+                    Budgets
+                </a>
 
-    <a href="{% url 'monthly_reports' %}"
-       class="{% if request.resolver_match.url_name == 'monthly_reports' %}active{% endif %}">
-        Reports
-    </a>
+                <a href="{% url 'monthly_reports' %}"
+                   class="{% if request.resolver_match.url_name == 'monthly_reports' %}active{% endif %}">
+                    Reports
+                </a>
 
-    <a href="{% url 'profile' %}"
-       class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
-        My Profile
-    </a>
+                <a href="{% url 'profile' %}"
+                   class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                    My Profile
+                </a>
 
-</nav>
-
+            </nav>
 
             <div class="sidebar-bottom">
                 <form method="POST" action="{% url 'logout' %}">
@@ -65,9 +63,10 @@
         <main class="main-content">
             <header class="topbar">
                 <div>
-                    <h2>Personal Finance Manager</h2>
-                    <p>Manage your money with confidence.</p>
+                    <h2>Personal Expense Tracking System</h2>
+                    <p>Manage your income, expenses, and budgets with confidence.</p>
                 </div>
+
                 <div class="user-badge">
                     {{ request.user.username }}
                 </div>
